@@ -1,106 +1,133 @@
-# VoteCIN — Sistema de Gerenciamento de Votações
+# VoteCIN — Voting Management System
 
-O **VoteCIN** é um sistema modular de votação desenvolvido em **C++**, com ênfase na **programação orientada a objetos (POO)** e **organização em camadas**.  
-O projeto busca oferecer uma solução didática e flexível para gerenciamento de votações via terminal, permitindo controle total por parte do administrador e participação aberta de usuários.
+**VoteCIN** is a modular voting management system developed in **C++**, with emphasis on **Object-Oriented Programming (OOP)** and **layered software architecture**.
 
-O sistema foi desenvolvido com o propósito de aplicar conceitos de arquitetura de software e POO em um contexto prático.  
-O **VoteCIN** simula um ambiente de votação no qual um administrador é responsável por criar, configurar e encerrar votações, enquanto usuários podem registrar votos de forma simples e segura.  
+The project provides a didactic and flexible terminal-based solution for managing voting processes, allowing administrators to create, configure, open and close voting sessions, while users can register their votes in a simple and organized way.
 
-A aplicação é totalmente executada no **terminal**, priorizando clareza na interface e modularidade no código.
+VoteCIN was developed to apply software architecture and OOP concepts in a practical context. The system simulates a voting environment where an administrator manages the voting process and users participate through a terminal interface.
 
----
-
-## Objetivos do Sistema
-
-- Facilitar o gerenciamento de votações genéricas (como eleições internas ou enquetes).  
-- Permitir que administradores configurem, iniciem e encerrem votações com liberdade.  
-- Demonstrar o uso de **camadas de software**, **abstração**, **encapsulamento** e **polimorfismo** em um projeto real.  
-- Servir como base para estudos e experimentação com POO e arquitetura em C++.
+The application runs entirely in the **terminal**, prioritizing interface clarity, modularity and code organization.
 
 ---
 
-## Organização do Projeto
+## System Objectives
 
-O código é estruturado segundo uma **arquitetura em camadas**, separando responsabilidades entre 
-interface (UI), 
-lógica (CORE) e 
-dados (DATA).  
-Essa divisão garante legibilidade, reuso e facilidade de manutenção.
+* Manage generic voting processes, such as internal elections or surveys.
+* Allow administrators to configure, start and close voting sessions.
+* Apply concepts such as **layered architecture**, **abstraction**, **encapsulation**, **inheritance** and **polymorphism** in a real project.
+* Serve as a foundation for studying and experimenting with OOP and software architecture in C++.
 
-```
-├── include/         # Cabeçalhos (.h) públicos de cada módulo
-│ ├── core/          # GerenciadorVotacoes, Urna, Relatorio
-│ ├── data/          # GerenciadorDados
-│ ├── models/        # Votante, Opcao, Voto, Participante
-│ └── ui/            # Telas e Utilitários
+---
+
+## Project Organization
+
+The code is structured using a **layered architecture**, separating responsibilities between the user interface, core logic, data handling and models.
+
+This separation improves readability, maintainability and code reuse.
+
+```txt
+├── include/         # Public header files for each module
+│   ├── core/        # VotingManager, BallotBox, Report
+│   ├── data/        # DataManager
+│   ├── models/      # Voter, Option, Vote, Participant
+│   └── ui/          # Screens and utilities
 │
-├── src/ # Implementações (.cpp)
-│ ├── core/
-│ ├── data/
-│ ├── models/
-│ └── ui/
+├── src/             # C++ implementations
+│   ├── core/
+│   ├── data/
+│   ├── models/
+│   └── ui/
 │
-├── resources/       # Templates e arquivos de votação (.txt)
-├── main.cpp         # Ponto de entrada da aplicação
-├── CMakeLists.txt   # Configuração de build (CMake)
+├── resources/       # Voting templates and text files
+├── main.cpp         # Application entry point
+├── CMakeLists.txt   # CMake build configuration
 └── .gitignore
 ```
 
+Each layer has a clear responsibility:
 
-Cada camada possui um papel bem definido:
-
-- **UI (User Interface):** controla toda a interação com o usuário via terminal.  
-- **Core:** implementa as regras de negócio (gerenciamento de votos, relatórios, controle de sessão).  
-- **Data:** faz leitura e escrita de arquivos, centralizando o acesso aos dados.  
-- **Models:** define as estruturas básicas (entidades) usadas em todo o sistema.
-
----
-
-## Conceitos de POO e Design Aplicados
-
-- **Abstração:** classes base como `Tela` e `Participante` definem o comportamento geral das subclasses.  
-- **Encapsulamento:** atributos são privados e acessados por métodos controlados.  
-- **Herança:** `Votante` herda de `Participante`, e telas específicas derivam de `Tela`.  
-- **Polimorfismo:** o programa principal manipula ponteiros genéricos de `Tela`, permitindo transição dinâmica entre estados.  
-- **Arquitetura em Camadas:** separa claramente lógica, dados e interface.  
-- **Padrão State:** a navegação entre telas é tratada como uma máquina de estados.
+* **UI:** handles all user interaction through the terminal.
+* **Core:** implements the business rules, including vote management, reports and session control.
+* **Data:** handles file reading and writing, centralizing data access.
+* **Models:** defines the basic entities used throughout the system.
 
 ---
 
-## Compilação e Execução
+## OOP and Design Concepts Applied
 
-### Pré-requisitos
-- Compilador C++17 (g++, clang ou equivalente).  
-- CMake 3.16+ instalado.  
+* **Abstraction:** base classes such as `Screen` and `Participant` define shared behavior for derived classes.
+* **Encapsulation:** class attributes are kept private and accessed through controlled methods.
+* **Inheritance:** `Voter` extends `Participant`, and specific screens derive from `Screen`.
+* **Polymorphism:** the main program handles generic `Screen` pointers, enabling dynamic transitions between states.
+* **Layered Architecture:** separates interface, business logic, data handling and models.
+* **State Pattern:** screen navigation is treated as a state-based flow.
 
-### Passo a passo para executar o projeto:
-#### No VSCode:
+---
+
+## Technical Highlights
+
+* C++17
+* Object-Oriented Programming
+* Layered Architecture
+* CMake build system
+* File-based data handling
+* Terminal-based user interface
+* State-based screen navigation
+
+---
+
+## Build and Run
+
+### Requirements
+
+* C++17 compatible compiler, such as `g++`, `clang++` or equivalent.
+* CMake 3.16 or higher.
+
+### Running with VS Code or terminal
+
 ```bash
-# Clone o repositório
-git clone https://github.com/henriqesl/voteCin.git
-cd voteCin
+# Clone the repository
+git clone https://github.com/henriqesl/VoteCin.git
+cd VoteCin
 
-# Crie e entre na pasta de build
+# Create and enter the build directory
 mkdir build && cd build
 
-# Gere os arquivos de compilação
+# Generate build files
 cmake ..
 
-# Compile o projeto
+# Build the project
 cmake --build .
 
-# Execute
-./VoteCinTerminal     # Linux/Mac
-.\VoteCinTerminal.exe # Windows
+# Run the application
+./VoteCinTerminal
 ```
 
-#### No CLion:
-Inicialmente você pode rodar o nosso CMakeLists.txt (run CMAKE), que irá criar uma pasta build em seu diretório do projeto.
-Após isso, você pode buildar e/ou dar run em nosso projeto, que deve compilar e iniciar automaticamente.
+On Windows, the executable may be:
+
+```bash
+.\VoteCinTerminal.exe
+```
+
+### Running with CLion
+
+Open the project folder in CLion and reload the `CMakeLists.txt` file.
+
+CLion should automatically configure the build directory. After that, build and run the project using the IDE controls.
 
 ---
 
-## Desenvolvedores
+## What I Learned
+
+* How to structure a medium-sized C++ project.
+* How to apply object-oriented programming concepts in a practical system.
+* How to organize code using headers, source files and CMake.
+* How to separate responsibilities between interface, logic, data and models.
+* How to model a real-world process through software.
+
+---
+
+## Developers
 
 <div align="center">
 
